@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="محمد صبحي — مطور بايثون Full-Stack، محلل أعمال، قائد فرق تقنية، ومدرب تقني متخصص في FastAPI وReact وPostgreSQL وOdoo ERP.">
+    <meta property="og:title" content="محمد صبحي | Senior Full-Stack Python Developer, Business Analyst &amp; Instructor">
+    <meta property="og:description" content="بناء أنظمة مؤسسية قابلة للتوسع، هندسة واجهات برمجية، تحليل الأعمال وتكوين أنظمة Odoo ERP، وتدريب المطورين.">
+    <meta property="og:type" content="website">
+    <title id="pageTitle">محمد صبحي | Senior Full-Stack Python Developer, Business Analyst &amp; Instructor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #05070b;
+            --card-bg: #0d111a;
+            --card-hover: #161f30;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border-color: #1e293b;
+            --glow-color: rgba(56, 189, 248, 0.18);
+            --transition: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --card-hover: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --border-color: #e2e8f0;
+            --glow-color: rgba(2, 132, 199, 0.12);
+        }
+
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+        ::selection { background: var(--accent); color: #fff; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-sans); scroll-behavior: smooth; }
+
+        body { background-color: var(--bg-color); color: var(--text-primary); line-height: 1.8; overflow-x: hidden; }
+        code, pre, .code-playground, .terminal-container, .code-tab, .mono { font-family: var(--font-mono); }
+
+        /* Scroll Progress Bar */
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--accent), #10b981); z-index: 1200; transition: width 0.1s linear; }
+
+        /* Navbar */
+        nav { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 14px 4%; z-index: 1000; backdrop-filter: blur(14px); transition: var(--transition); }
+        nav .logo { font-weight: 700; font-size: 1.12rem; color: var(--accent); display: flex; align-items: center; gap: 9px; }
+        .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.84rem; font-weight: 500; display: flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 8px; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); background-color: var(--glow-color); }
+        .controls { display: flex; gap: 7px; }
+        .control-btn { background: none; border: 1px solid var(--border-color); color: var(--text-primary); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: var(--transition); }
+        .control-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.4rem; color: var(--text-primary); cursor: pointer; }
+
+        /* Container */
+        .container { max-width: 1120px; margin: 0 auto; padding: 120px 20px 80px; }
+
+        /* Spotlight Card */
+        .spotlight-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 36px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; transition: var(--transition); }
+        .spotlight-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), var(--glow-color), transparent 40%); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+        .spotlight-card:hover::before { opacity: 1; }
+        .spotlight-card:hover { border-color: var(--accent); box-shadow: 0 15px 35px var(--glow-color); }
+
+        /* Hero */
+        .hero { display: flex; align-items: center; gap: 42px; }
+        .profile-img-container { flex-shrink: 0; width: 180px; height: 180px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--accent), #10b981); box-shadow: 0 0 35px var(--glow-color); }
+        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background-color: var(--card-bg); transition: transform 0.5s ease; }
+        .profile-img:hover { transform: scale(1.03); }
+        .availability-badge { display: inline-flex; align-items: center; gap: 8px; background-color: rgba(16, 185, 129, 0.12); color: #10b981; padding: 5px 14px; border-radius: 20px; font-size: 0.84rem; font-weight: 600; margin-bottom: 12px; border: 1px solid rgba(16, 185, 129, 0.25); }
+        .pulse-dot { width: 8px; height: 8px; background-color: #10b981; border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+        .hero-content h1 { font-size: 2.45rem; margin-bottom: 6px; }
+        .hero-content h1 span { color: var(--accent); }
+        .hero-subtitle { font-size: 1.1rem; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+        .hero-content p { color: var(--text-secondary); margin-bottom: 20px; font-size: 1rem; }
+
+        .hero-socials { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .social-chip { background-color: var(--card-hover); border: 1px solid var(--border-color); color: var(--text-primary); padding: 7px 14px; border-radius: 10px; text-decoration: none; font-size: 0.86rem; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; transition: var(--transition); }
+        .social-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .social-chip i { color: var(--accent); }
+
+        .hero-btns { display: flex; gap: 11px; flex-wrap: wrap; }
+        .btn { background-color: var(--accent); color: #fff; padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px var(--glow-color); transition: var(--transition); }
+        .btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+        .btn-outline { background-color: transparent; color: var(--text-primary); border: 1px solid var(--border-color); box-shadow: none; }
+        .btn-outline:hover { background-color: var(--card-hover); border-color: var(--accent); color: var(--accent); }
+
+        /* Stats Bar */
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background-color: var(--card-bg); border: 1px solid var(--border-color); padding: 24px; border-radius: 20px; text-align: center; transition: var(--transition); }
+        .stat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .stat-card h3 { font-size: 2rem; color: var(--accent); margin-bottom: 4px; }
+        .stat-card p { color: var(--text-secondary); font-size: 0.9rem; }
+        @media (max-width: 768px) { .stats-bar { grid-template-columns: 1fr; } }
+
+        .spotlight-card h2 { font-size: 1.5rem; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; gap: 11px; border-bottom: 1px solid var(--border-color); padding-bottom: 13px; }
+
+        /* Interactive System Architecture Diagram */
+        .arch-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+        .arch-node { background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px 14px; text-align: center; cursor: pointer; transition: var(--transition); position: relative; }
+        .arch-node:hover, .arch-node.active { border-color: var(--accent); background-color: var(--card-hover); transform: translateY(-3px); box-shadow: 0 8px 20px var(--glow-color); }
+        .arch-node i { font-size: 1.6rem; color: var(--accent); margin-bottom: 8px; display: block; }
+        .arch-node h4 { font-size: 0.98rem; margin-bottom: 4px; }
+        .arch-node span { font-size: 0.78rem; color: var(--text-secondary); font-family: var(--font-mono); }
+        .arch-detail-panel { background-color: var(--bg-color); border: 1px solid var(--border-color); border-inline-start: 4px solid var(--accent); border-radius: 14px; padding: 18px 20px; }
+        .arch-detail-panel h4 { color: var(--accent); font-size: 1.05rem; margin-bottom: 6px; }
+        .arch-detail-panel p { color: var(--text-secondary); font-size: 0.94rem; }
+        @media (max-width: 820px) { .arch-flow { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .arch-flow { grid-template-columns: 1fr; } }
+
+        /* Leadership, Courses & Skills */
+        .leadership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .lead-card { background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; transition: var(--transition); display: flex; flex-direction: column; justify-content: space-between; }
+        .lead-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .lead-card h3 { font-size: 1.08rem; color: var(--text-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
+        .lead-card h3 i { color: var(--accent); }
+        .lead-card p { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 12px; }
+
+        .course-level { display: inline-block; font-size: 0.75rem; font-weight: 600; color: #10b981; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.25); padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; width: fit-content; }
+        .course-topics { list-style: none; margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+        .course-topics li { font-size: 0.87rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+        .course-topics li i { color: var(--accent); font-size: 0.78rem; }
+
+        .skills-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
+        .skill-group-box { background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; }
+        .skill-group-box h3 { font-size: 0.98rem; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+        .skill-tag { background-color: var(--card-hover); border: 1px solid var(--border-color); color: var(--text-primary); padding: 7px 13px; border-radius: 20px; font-size: 0.86rem; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; transition: var(--transition); }
+        .skill-tag:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .skill-tag i { color: var(--accent); }
+
+        /* Timeline */
+        .timeline { display: flex; flex-direction: column; gap: 24px; }
+        [dir="rtl"] .timeline { border-right: 2px solid var(--border-color); margin-right: 10px; padding-right: 22px; }
+        [dir="ltr"] .timeline { border-left: 2px solid var(--border-color); margin-left: 10px; padding-left: 22px; }
+        .timeline-item { position: relative; }
+        [dir="rtl"] .timeline-item::before { content: ''; position: absolute; right: -29px; top: 6px; width: 12px; height: 12px; background-color: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
+        [dir="ltr"] .timeline-item::before { content: ''; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; background-color: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
+        .timeline-item span { font-size: 0.86rem; color: var(--accent); display: block; margin-bottom: 5px; font-weight: 600; }
+        .timeline-item h3 { font-size: 1.12rem; margin-bottom: 5px; }
+        .timeline-item p { color: var(--text-secondary); font-size: 0.94rem; }
+
+        /* Projects */
+        .projects-header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 13px; }
+        .projects-header-flex h2 { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .project-search-box { position: relative; width: 265px; }
+        .project-search-box input { width: 100%; padding: 9px 14px 9px 36px; background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-primary); font-size: 0.88rem; }
+        [dir="rtl"] .project-search-box input { padding: 9px 36px 9px 14px; }
+        .project-search-box input:focus { outline: none; border-color: var(--accent); }
+        .project-search-box i { position: absolute; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 0.88rem; }
+        [dir="rtl"] .project-search-box i { right: 13px; }
+        [dir="ltr"] .project-search-box i { left: 13px; }
+
+        .filter-buttons { display: flex; gap: 9px; margin-bottom: 22px; flex-wrap: wrap; }
+        .filter-btn { background-color: var(--card-hover); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 500; transition: var(--transition); }
+        .filter-btn.active, .filter-btn:hover { background-color: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .projects-bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .bento-item { background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 20px; padding: 24px; cursor: pointer; transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .bento-item.hide { display: none !important; }
+        .bento-item:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 25px var(--glow-color); }
+        .bento-item h3 { font-size: 1.18rem; margin-bottom: 9px; display: flex; align-items: center; gap: 9px; }
+        .bento-item h3 i { color: var(--accent); }
+        .bento-item p { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 16px; flex-grow: 1; }
+        .bento-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+        .bento-tags span { font-size: 0.76rem; background-color: var(--glow-color); color: var(--accent); padding: 4px 10px; border-radius: 8px; font-weight: 600; }
+        .project-link { color: var(--accent); font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+        @media (max-width: 768px) { .projects-bento { grid-template-columns: 1fr; } }
+
+        /* Code Playground + Live API Sandbox */
+        .code-playground { background-color: #030508; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; margin-top: 14px; }
+        .code-toolbar { display: flex; justify-content: space-between; align-items: center; background-color: #0f172a; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; padding-inline-end: 10px; }
+        .code-tabs { display: flex; }
+        .code-tab { padding: 11px 16px; color: #94a3b8; cursor: pointer; font-size: 0.84rem; border-bottom: 2px solid transparent; transition: var(--transition); }
+        .code-tab.active { color: #38bdf8; border-bottom-color: #38bdf8; background-color: rgba(56, 189, 248, 0.08); }
+        .code-actions { display: flex; gap: 8px; padding: 6px 0; }
+        .code-action-btn { background: rgba(56, 189, 248, 0.12); border: 1px solid #1e293b; color: #f8fafc; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
+        .code-action-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+        .code-action-btn.run-btn { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
+        .code-action-btn.run-btn:hover { background: rgba(16, 185, 129, 0.28); }
+        .code-content { padding: 18px; font-size: 0.86rem; color: #e2e8f0; overflow-x: auto; display: none; line-height: 1.65; text-align: left; direction: ltr; }
+        .code-content.active { display: block; }
+        .code-keyword { color: #f472b6; }
+        .code-func { color: #60a5fa; }
+        .code-str { color: #34d399; }
+        .code-comment { color: #64748b; font-style: italic; }
+
+        .api-sandbox-output { background-color: #070b12; border-top: 1px solid #1e293b; padding: 14px 18px; text-align: left; direction: ltr; display: none; }
+        .api-sandbox-output.visible { display: block; }
+        .sandbox-meta { display: flex; gap: 12px; align-items: center; font-size: 0.78rem; margin-bottom: 8px; font-family: var(--font-mono); }
+        .status-pill { background: rgba(16, 185, 129, 0.18); color: #34d399; padding: 2px 9px; border-radius: 6px; font-weight: 700; }
+        .latency-pill { color: #38bdf8; }
+        .api-sandbox-output pre { font-size: 0.82rem; color: #cbd5e1; overflow-x: auto; }
+
+        /* Terminal */
+        .terminal-container { background-color: #030508; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; margin-top: 16px; text-align: left; direction: ltr; }
+        .terminal-header { background-color: #0f172a; padding: 10px 15px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-color); }
+        .term-dot { width: 11px; height: 11px; border-radius: 50%; }
+        .term-dot.red { background-color: #ef4444; }
+        .term-dot.yellow { background-color: #f59e0b; }
+        .term-dot.green { background-color: #10b981; }
+        .terminal-title { margin-left: 10px; font-size: 0.8rem; color: #94a3b8; }
+        .terminal-body { padding: 16px; max-height: 220px; overflow-y: auto; font-size: 0.86rem; color: #38bdf8; display: flex; flex-direction: column; gap: 7px; }
+        .terminal-output p { margin-bottom: 4px; }
+        .terminal-output .cmd-echo { color: #f8fafc; font-weight: 700; }
+        .terminal-output .cmd-resp { color: #94a3b8; }
+        .terminal-input-line { display: flex; align-items: center; gap: 10px; padding: 11px 16px; background-color: rgba(255,255,255,0.02); border-top: 1px solid #1e293b; }
+        .terminal-input-line span { color: #10b981; font-weight: 700; }
+        .terminal-input-line input { background: transparent; border: none; color: #f8fafc; font-family: var(--font-mono); font-size: 0.88rem; width: 100%; outline: none; }
+
+        /* Modal */
+        .modal-overlay { position: fixed; inset: 0; background-color: rgba(0,0,0,0.72); backdrop-filter: blur(6px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); padding: 16px; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 32px; max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; position: relative; transform: scale(0.94); transition: var(--transition); }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+        .modal-close { position: absolute; top: 18px; background: none; border: none; color: var(--text-primary); font-size: 1.7rem; cursor: pointer; }
+        [dir="rtl"] .modal-close { left: 22px; } [dir="ltr"] .modal-close { right: 22px; }
+        .modal-close:hover { color: var(--accent); }
+        .modal-box h3 { color: var(--accent); font-size: 1.45rem; margin-bottom: 16px; }
+        .case-block { background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 14px; padding: 13px 15px; margin-bottom: 11px; }
+        .case-block strong { color: var(--accent); display: block; font-size: 0.88rem; margin-bottom: 4px; }
+        .case-block p { color: var(--text-secondary); font-size: 0.92rem; margin: 0; }
+        .modal-btns { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 16px; }
+
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+        .contact-card-link { background-color: var(--card-hover); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--text-primary); display: flex; align-items: center; gap: 13px; transition: var(--transition); }
+        .contact-card-link:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .contact-card-link i { font-size: 1.35rem; color: var(--accent); }
+        .contact-card-link h4 { font-size: 0.93rem; margin-bottom: 2px; }
+        .contact-card-link p { font-size: 0.8rem; color: var(--text-secondary); }
+
+        .contact-form { display: flex; flex-direction: column; gap: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 13px 15px; background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-primary); font-size: 0.95rem; }
+        .form-group textarea { height: 130px; resize: vertical; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+
+        /* Toast & Back to Top */
+        .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(100px); background-color: var(--card-bg); border: 1px solid var(--accent); color: var(--text-primary); padding: 10px 20px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 9px; font-size: 0.88rem; z-index: 3000; transition: transform 0.35s ease; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast i { color: #10b981; }
+
+        .back-to-top { position: fixed; bottom: 26px; width: 44px; height: 44px; border-radius: 50%; background-color: var(--accent); color: #fff; display: flex; justify-content: center; align-items: center; text-decoration: none; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
+        [dir="rtl"] .back-to-top { left: 26px; } [dir="ltr"] .back-to-top { right: 26px; }
+        .back-to-top.active { opacity: 1; visibility: visible; }
+
+        footer { text-align: center; color: var(--text-secondary); padding: 36px 0 14px; font-size: 0.9rem; border-top: 1px solid var(--border-color); margin-top: 45px; }
+
+        @media print {
+            nav, .scroll-progress, .back-to-top, .toast, #playground, #terminal-section, .contact-form, .hero-btns, .filter-buttons, .project-search-box { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+            .container { padding: 0 !important; max-width: 100% !important; }
+            .spotlight-card, .stat-card, .lead-card, .skill-group-box, .bento-item, .arch-node, .arch-detail-panel {
+                background: #fff !important; color: #000 !important; border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important; break-inside: avoid; margin-bottom: 14px !important; padding: 16px !important;
+            }
+            p, span { color: #334155 !important; }
+            h1, h2, h3, h4 { color: #0f172a !important; }
+        }
+
+        @media (max-width: 1040px) {
+            .menu-toggle { display: block; }
+            .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--card-bg); flex-direction: column; align-items: center; padding: 20px; display: none; border-bottom: 1px solid var(--border-color); }
+            .nav-links.active { display: flex; }
+        }
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding: 26px; }
+            .hero-btns, .hero-socials { justify-content: center; }
+            .project-search-box { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <nav>
+        <div class="logo"><i class="fa-solid fa-code"></i> <span data-i18n="logoName">محمد صبحي</span></div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" class="nav-link"><i class="fa-solid fa-user"></i> <span data-i18n="navAbout">عني</span></a></li>
+            <li><a href="#architecture" class="nav-link"><i class="fa-solid fa-diagram-project"></i> <span data-i18n="navArch">المعمارية</span></a></li>
+            <li><a href="#leadership" class="nav-link"><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="navLead">القيادة والتدريب</span></a></li>
+            <li><a href="#courses" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="navCourses">الكورسات</span></a></li>
+            <li><a href="#skills" class="nav-link"><i class="fa-solid fa-laptop-code"></i> <span data-i18n="navSkills">المهارات</span></a></li>
+            <li><a href="#projects" class="nav-link"><i class="fa-solid fa-folder-open"></i> <span data-i18n="navProjects">المشاريع</span></a></li>
+            <li><a href="#playground" class="nav-link"><i class="fa-solid fa-play"></i> <span data-i18n="navPlayground">المختبر</span></a></li>
+            <li><a href="#terminal-section" class="nav-link"><i class="fa-solid fa-terminal"></i> <span data-i18n="navTerminal">المحطة</span></a></li>
+            <li><a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> <span data-i18n="navContact">تواصل</span></a></li>
+            <li>
+                <div class="controls">
+                    <button class="control-btn" id="langToggle" title="Press L"><i class="fa-solid fa-globe"></i> <span id="langText">EN</span></button>
+                    <button class="control-btn" id="themeToggle" title="Press T" aria-label="Toggle Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="spotlight-card hero">
+            <div class="profile-img-container">
+                <img src="1.jpeg" alt="محمد صبحي" class="profile-img">
+            </div>
+            <div class="hero-content">
+                <div class="availability-badge">
+                    <span class="pulse-dot"></span>
+                    <span data-i18n="availability">متاح للفرص والمشاريع والتدريب</span>
+                </div>
+                <h1 data-i18n="heroGreeting">مرحباً، أنا <span>محمد صبحي</span></h1>
+                <div class="hero-subtitle" data-i18n="heroSubtitle">Senior Full-Stack Python Developer, Business Analyst &amp; Instructor</div>
+                <p data-i18n="heroDesc">مطور برمجيات ومدرب تقني بخبرة متقدمة في تصميم وتطوير الأنظمة الخلفية (Backend) وهندسة الويب، مع تخصص دقيق في تحليل الأعمال، قيادة الفرق التقنية، وتأهيل المطورين نحو تسليم حلول مؤسسية متكاملة.</p>
+
+                <div class="hero-socials">
+                    <a href="https://github.com/MOHAMEDSOB7I" target="_blank" rel="noopener" class="social-chip"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/mohamed-sobhi-94548b314?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="social-chip"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    <a href="mailto:mohamedsob7iomer@gmail.com" onclick="copyToClipboard('mohamedsob7iomer@gmail.com')" class="social-chip"><i class="fa-solid fa-envelope"></i> Email</a>
+                </div>
+
+                <div class="hero-btns">
+                    <a href="#projects" class="btn"><i class="fa-solid fa-eye"></i> <span data-i18n="btnProjects">استعرض مشاريعي</span></a>
+                    <a href="#courses" class="btn btn-outline"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="btnCourses">المسارات التدريبية</span></a>
+                    <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnContact">تواصل معي</span></a>
+                    <button type="button" onclick="window.print()" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="btnPrint">حفظ كـ CV (PDF)</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <h3>+<span class="counter" data-target="3">0</span></h3>
+                <p data-i18n="stat1">مشاريع برمجية مؤسسية</p>
+            </div>
+            <div class="stat-card">
+                <h3>Senior &amp; Instructor</h3>
+                <p data-i18n="stat2">هندسة Backend وتدريب تقني</p>
+            </div>
+            <div class="stat-card">
+                <h3><span class="counter" data-target="100">0</span>%</h3>
+                <p data-i18n="stat3">التزام وجودة هندسية</p>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section id="about" class="spotlight-card">
+            <h2><i class="fa-solid fa-user-graduate"></i> <span data-i18n="aboutTitle">نبذة عني</span></h2>
+            <p data-i18n="aboutText">أمتلك خلفية هندسية وتحليلية وتعليمية تجمع بين تطوير الأنظمة المعقدة باستخدام Python وFastAPI وReact وPostgreSQL، وتطبيق أفضل ممارسات إدارة دورة حياة البرمجيات (SDLC)، وتدريب وتوجيه المطورين. أعمل كقائد فريق (Team Lead) لمشروع تخرج مؤسسي وكـ Instructor، وأسعى دائماً لبناء أنظمة برمجية قابلة للتوسع وعالية الأداء.</p>
+        </section>
+
+        <!-- Interactive System Architecture -->
+        <section id="architecture" class="spotlight-card">
+            <h2><i class="fa-solid fa-diagram-project"></i> <span data-i18n="archTitle">معمارية الأنظمة التي أبنيها (Interactive Architecture)</span></h2>
+            <p data-i18n="archHint" style="color: var(--text-secondary); margin-bottom: 16px; font-size: 0.92rem;">اضغط على أي طبقة لاستعراض دورها الهندسي:</p>
+            <div class="arch-flow" id="archFlow">
+                <div class="arch-node active" data-layer="client">
+                    <i class="fa-brands fa-react"></i>
+                    <h4>1. Client Layer</h4>
+                    <span>React / Modern UI</span>
+                </div>
+                <div class="arch-node" data-layer="api">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h4>2. API Gateway</h4>
+                    <span>Python / FastAPI</span>
+                </div>
+                <div class="arch-node" data-layer="db">
+                    <i class="fa-solid fa-database"></i>
+                    <h4>3. Data &amp; Storage</h4>
+                    <span>PostgreSQL / ACID</span>
+                </div>
+                <div class="arch-node" data-layer="erp">
+                    <i class="fa-solid fa-gears"></i>
+                    <h4>4. ERP &amp; BI</h4>
+                    <span>Odoo ERP / Analytics</span>
+                </div>
+            </div>
+            <div class="arch-detail-panel">
+                <h4 id="archPanelTitle">طبقة الواجهة التفاعلية (React Client)</h4>
+                <p id="archPanelDesc">بناء واجهات مستخدم سريعة الاستجابة وتفاعلية مع إدارة حالة منظمة وتحقق فوري من المدخلات.</p>
+            </div>
+        </section>
+
+        <!-- Leadership & Instruction -->
+        <section id="leadership" class="spotlight-card">
+            <h2><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="leadTitle">القيادة التقنية والتدريب (Team Lead &amp; Instructor)</span></h2>
+            <div class="leadership-grid" style="margin-bottom: 24px;">
+                <div class="lead-card">
+                    <div>
+                        <h3><i class="fa-solid fa-chalkboard-user"></i> <span data-i18n="l0Title">التدريب التقني (Instructor)</span></h3>
+                        <p data-i18n="l0Desc">تقديم شروحات عملية ومبسطة في Python وFastAPI وتطوير الويب ومساعدة المتدربين على بناء مشاريع حقيقية.</p>
+                    </div>
+                </div>
+                <div class="lead-card">
+                    <div>
+                        <h3><i class="fa-solid fa-network-wired"></i> <span data-i18n="l1Title">إدارة وتنسيق المهام</span></h3>
+                        <p data-i18n="l1Desc">توزيع المهام البرمجية على أعضاء الفريق وتوجيه دورة حياة تطوير البرمجيات (SDLC) لضمان التسليم بأعلى معايير الجودة.</p>
+                    </div>
+                </div>
+                <div class="lead-card">
+                    <div>
+                        <h3><i class="fa-solid fa-chart-pie"></i> <span data-i18n="l2Title">تحليل الأعمال والأنظمة</span></h3>
+                        <p data-i18n="l2Desc">تحويل متطلبات المستخدم والمؤسسة إلى مواصفات برمجية وهندسة بيانات دقيقة تقلل الهدر وترفع كفاءة الأداء.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span data-i18n="exp0Role">مدرب برمجة وتقنية (Instructor)</span>
+                    <h3 data-i18n="exp0Title">تدريب وتوجيه المطورين في Python &amp; Full-Stack</h3>
+                    <p data-i18n="exp0Desc">شرح وتطبيق المفاهيم البرمجية وبناء الأنظمة الحديثة، ومتابعة المشاريع العملية للمتدربين والطلاب.</p>
+                </div>
+                <div class="timeline-item">
+                    <span data-i18n="exp1Role">قائد فريق تطوير (Team Lead)</span>
+                    <h3 data-i18n="exp1Title">قيادة هندسة وتطوير منصة ويب متكاملة</h3>
+                    <p data-i18n="exp1Desc">إدارة الفريق التقني وتوزيع المهام، وتطبيق معمارية برمجية حديثة باستخدام FastAPI وReact وPostgreSQL.</p>
+                </div>
+                <div class="timeline-item">
+                    <span data-i18n="res1Meta">بحث أكاديمي (أكتوبر 2026)</span>
+                    <h3 data-i18n="res1Title">أبحاث التجارة الإلكترونية والتسوق الرقمي</h3>
+                    <p data-i18n="res1Desc">دراسة متعمقة وتحليل استراتيجي لأسواق التجارة الإلكترونية الرقمية، سلوك المستهلك، وتكامل الأنظمة التجارية.</p>
+                </div>
+                <div class="timeline-item">
+                    <span data-i18n="exp2Role">نظم معلومات الأعمال (BIS)</span>
+                    <h3 data-i18n="exp2Title">تخصص تحليل الأعمال وتكامل الأنظمة</h3>
+                    <p data-i18n="exp2Desc">تحليل العمليات المؤسسية، هندسة البيانات، وتكوين أنظمة تخطيط موارد المؤسسات (Odoo ERP).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructor Curricula & Tracks -->
+        <section id="courses" class="spotlight-card">
+            <h2><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="coursesTitle">المسارات والمناهج التدريبية (Instructor Tracks)</span></h2>
+            <div class="leadership-grid">
+                <div class="lead-card">
+                    <div>
+                        <span class="course-level" data-i18n="c1Level">مسار أساسي ومتوسط</span>
+                        <h3><i class="fa-brands fa-python"></i> <span data-i18n="c1Title">برمجة Python وهيكلة البيانات</span></h3>
+                        <p data-i18n="c1Desc">بناء أساس برمجي قوي من الصفر وحتى البرمجة كائنية التوجه (OOP) وحل المشكلات.</p>
+                        <ul class="course-topics">
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c1T1">أساسيات Python و Clean Code</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c1T2">البرمجة كائنية التوجه (OOP)</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c1T3">تطبيقات عملية ومشاريع مصغرة</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="project-link" onclick="prefillCourse('Python & OOP Track')"><span data-i18n="cReq">طلب تدريب أو استفسار</span> <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+
+                <div class="lead-card">
+                    <div>
+                        <span class="course-level" data-i18n="c2Level">مسار احترافي (Backend)</span>
+                        <h3><i class="fa-solid fa-bolt"></i> <span data-i18n="c2Title">بناء APIs بـ FastAPI و PostgreSQL</span></h3>
+                        <p data-i18n="c2Desc">تطوير خدمات خلفية سريعة وآمنة جاهزة للإنتاج مع قواعد بيانات علائقية.</p>
+                        <ul class="course-topics">
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c2T1">RESTful APIs &amp; Pydantic Validation</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c2T2">تصميم قواعد بيانات PostgreSQL</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c2T3">المصادقة (JWT) وتوثيق OpenAPI</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="project-link" onclick="prefillCourse('FastAPI & PostgreSQL Track')"><span data-i18n="cReq">طلب تدريب أو استفسار</span> <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+
+                <div class="lead-card">
+                    <div>
+                        <span class="course-level" data-i18n="c3Level">مسار متكامل (Full-Stack)</span>
+                        <h3><i class="fa-brands fa-react"></i> <span data-i18n="c3Title">تطوير Full-Stack وربط React</span></h3>
+                        <p data-i18n="c3Desc">ربط الواجهات التفاعلية بالأنظمة الخلفية وإدارة دورة حياة المشروع (SDLC).</p>
+                        <ul class="course-topics">
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c3T1">مكونات React وإدارة الحالة</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c3T2">تكامل الواجهة مع FastAPI</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c3T3">Git &amp; GitHub للعمل الجماعي</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="project-link" onclick="prefillCourse('Full-Stack React & FastAPI Track')"><span data-i18n="cReq">طلب تدريب أو استفسار</span> <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+
+                <div class="lead-card">
+                    <div>
+                        <span class="course-level" data-i18n="c4Level">مسار تحليل وأنظمة</span>
+                        <h3><i class="fa-solid fa-gears"></i> <span data-i18n="c4Title">تحليل النظم و Odoo ERP</span></h3>
+                        <p data-i18n="c4Desc">فهم العمليات المؤسسية وتحليل المتطلبات وتكوين أنظمة ERP عملياً.</p>
+                        <ul class="course-topics">
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c4T1">تحليل المتطلبات و SDLC</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c4T2">تهيئة وحدات Odoo ERP</span></li>
+                            <li><i class="fa-solid fa-check"></i> <span data-i18n="c4T3">الإشراف على مشاريع التخرج</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="project-link" onclick="prefillCourse('System Analysis & Odoo ERP Track')"><span data-i18n="cReq">طلب تدريب أو استفسار</span> <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="spotlight-card">
+            <h2><i class="fa-solid fa-code"></i> <span data-i18n="skillsTitle">المهارات التقنية والتعليمية</span></h2>
+            <div class="skills-groups">
+                <div class="skill-group-box">
+                    <h3><i class="fa-solid fa-server"></i> Backend &amp; APIs</h3>
+                    <div class="skills-grid">
+                        <span class="skill-tag"><i class="fa-brands fa-python"></i> Python</span>
+                        <span class="skill-tag"><i class="fa-solid fa-bolt"></i> FastAPI</span>
+                        <span class="skill-tag"><i class="fa-solid fa-shield-halved"></i> Pydantic &amp; REST</span>
+                    </div>
+                </div>
+                <div class="skill-group-box">
+                    <h3><i class="fa-solid fa-display"></i> Frontend</h3>
+                    <div class="skills-grid">
+                        <span class="skill-tag"><i class="fa-brands fa-react"></i> React</span>
+                        <span class="skill-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
+                        <span class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5 / CSS3</span>
+                    </div>
+                </div>
+                <div class="skill-group-box">
+                    <h3><i class="fa-solid fa-database"></i> Data &amp; ERP</h3>
+                    <div class="skills-grid">
+                        <span class="skill-tag"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+                        <span class="skill-tag"><i class="fa-solid fa-gears"></i> Odoo ERP</span>
+                        <span class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</span>
+                    </div>
+                </div>
+                <div class="skill-group-box">
+                    <h3><i class="fa-solid fa-chalkboard-user"></i> Teaching &amp; Leadership</h3>
+                    <div class="skills-grid">
+                        <span class="skill-tag"><i class="fa-solid fa-chalkboard-user"></i> Technical Instruction</span>
+                        <span class="skill-tag"><i class="fa-solid fa-magnifying-glass-chart"></i> Business Analysis</span>
+                        <span class="skill-tag"><i class="fa-solid fa-user-tie"></i> Team Lead &amp; SDLC</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="spotlight-card">
+            <div class="projects-header-flex">
+                <h2><i class="fa-solid fa-folder-open"></i> <span data-i18n="projectsTitle">المشاريع ودراسات الحالة</span></h2>
+                <div class="project-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="projectSearch" placeholder="ابحث عن مشروع أو تقنية...">
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
+                <button class="filter-btn" data-filter="backend">Backend &amp; API</button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                <button class="filter-btn" data-filter="erp">ERP &amp; Analysis</button>
+            </div>
+
+            <div class="projects-bento" id="projectsGrid">
+                <div class="bento-item" data-category="fullstack backend" onclick="openProjectModal(0)">
+                    <div>
+                        <h3><i class="fa-solid fa-layer-group"></i> <span data-p="0-title">منصة مؤسسية متكاملة</span></h3>
+                        <p data-p="0-short">قيادة هندسة منصة ويب متكاملة تعتمد على واجهات برمجية سريعة وقواعد بيانات علائقية منظمة.</p>
+                    </div>
+                    <div>
+                        <div class="bento-tags"><span>FastAPI</span><span>React</span><span>PostgreSQL</span></div>
+                        <span class="project-link" data-i18n="viewCase">عرض دراسة الحالة</span>
+                    </div>
+                </div>
+
+                <div class="bento-item" data-category="backend" onclick="openProjectModal(1)">
+                    <div>
+                        <h3><i class="fa-solid fa-bolt"></i> <span data-p="1-title">خدمات API عالية الأداء</span></h3>
+                        <p data-p="1-short">بناء طبقات Backend قابلة للتوسع مع تحقق صارم من البيانات وإدارة منظمة للأخطاء.</p>
+                    </div>
+                    <div>
+                        <div class="bento-tags"><span>Python</span><span>FastAPI</span><span>REST API</span></div>
+                        <span class="project-link" data-i18n="viewCase">عرض دراسة الحالة</span>
+                    </div>
+                </div>
+
+                <div class="bento-item" data-category="erp" onclick="openProjectModal(2)">
+                    <div>
+                        <h3><i class="fa-solid fa-gears"></i> <span data-p="2-title">تكوين أنظمة Odoo ERP</span></h3>
+                        <p data-p="2-short">ربط العمليات التشغيلية بتكوينات ERP دقيقة وتحسين تدفق البيانات المؤسسية.</p>
+                    </div>
+                    <div>
+                        <div class="bento-tags"><span>Odoo ERP</span><span>Business Analysis</span></div>
+                        <span class="project-link" data-i18n="viewCase">عرض دراسة الحالة</span>
+                    </div>
+                </div>
+
+                <div class="bento-item" data-category="erp fullstack" onclick="openProjectModal(3)">
+                    <div>
+                        <h3><i class="fa-solid fa-chart-line"></i> <span data-p="3-title">تحليلات التجارة الإلكترونية</span></h3>
+                        <p data-p="3-short">إعداد بحث وتوصيات هندسية وتجارية لرفع كفاءة منصات البيع الرقمي وتجربة المستخدم.</p>
+                    </div>
+                    <div>
+                        <div class="bento-tags"><span>E-Commerce</span><span>System Analysis</span></div>
+                        <span class="project-link" data-i18n="viewCase">عرض دراسة الحالة</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Playground + Live API Sandbox -->
+        <section id="playground" class="spotlight-card">
+            <h2><i class="fa-solid fa-play"></i> <span data-i18n="playgroundTitle">مختبر الأكواد ومحاكاة API (Live Sandbox)</span></h2>
+            <div class="code-playground">
+                <div class="code-toolbar">
+                    <div class="code-tabs">
+                        <div class="code-tab active" data-tab="fastapi">fastapi_service.py</div>
+                        <div class="code-tab" data-tab="sql">analytics.sql</div>
+                    </div>
+                    <div class="code-actions">
+                        <button class="code-action-btn run-btn" id="runApiBtn" type="button">
+                            <i class="fa-solid fa-play"></i> <span>Run Request</span>
+                        </button>
+                        <button class="code-action-btn" id="copyCodeBtn" type="button">
+                            <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="code-content active" id="tab-fastapi">
+<pre><span class="code-keyword">from</span> fastapi <span class="code-keyword">import</span> FastAPI
+<span class="code-keyword">from</span> pydantic <span class="code-keyword">import</span> BaseModel
+
+app = FastAPI(title=<span class="code-str">"Enterprise Core API"</span>)
+
+<span class="code-keyword">class</span> <span class="code-func">OrderPayload</span>(BaseModel):
+    customer_id: int
+    total_amount: float
+
+<span class="code-keyword">@app.post</span>(<span class="code-str">"/api/v1/orders"</span>, status_code=201)
+<span class="code-keyword">async def</span> <span class="code-func">create_order</span>(payload: OrderPayload):
+    <span class="code-comment"># Validate business rules &amp; persist to PostgreSQL</span>
+    <span class="code-keyword">return</span> {<span class="code-str">"status"</span>: <span class="code-str">"accepted"</span>, <span class="code-str">"customer_id"</span>: payload.customer_id}</pre>
+                </div>
+                <div class="code-content" id="tab-sql">
+<pre><span class="code-comment">-- Monthly revenue &amp; order volume summary</span>
+<span class="code-keyword">SELECT</span>
+    DATE_TRUNC(<span class="code-str">'month'</span>, created_at) <span class="code-keyword">AS</span> month_bucket,
+    COUNT(*) <span class="code-keyword">AS</span> total_orders,
+    SUM(total_amount) <span class="code-keyword">AS</span> gross_revenue
+<span class="code-keyword">FROM</span> orders
+<span class="code-keyword">WHERE</span> status = <span class="code-str">'completed'</span>
+<span class="code-keyword">GROUP BY</span> 1
+<span class="code-keyword">ORDER BY</span> 1 <span class="code-keyword">DESC</span>;</pre>
+                </div>
+                <div class="api-sandbox-output" id="sandboxOutput">
+                    <div class="sandbox-meta">
+                        <span class="status-pill" id="sandboxStatus">201 Created</span>
+                        <span class="latency-pill" id="sandboxLatency">22ms</span>
+                        <span style="color:#64748b;" id="sandboxEndpoint">POST /api/v1/orders</span>
+                    </div>
+                    <pre id="sandboxJson"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Terminal -->
+        <section id="terminal-section" class="spotlight-card">
+            <h2><i class="fa-solid fa-terminal"></i> <span data-i18n="terminalTitle">المحطة التفاعلية (Interactive CLI)</span></h2>
+            <p style="color: var(--text-secondary); margin-bottom: 10px;">الأوامر: <code>help</code>، <code>about</code>، <code>instructor</code>، <code>courses</code>، <code>stack</code>، <code>projects</code>، <code>contact</code>، <code>clear</code></p>
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <span class="term-dot red"></span>
+                    <span class="term-dot yellow"></span>
+                    <span class="term-dot green"></span>
+                    <span class="terminal-title">mohamed@sobhi-dev:~</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="terminal-output" id="terminalOutput">
+                        <p class="cmd-resp">Welcome! Type <span style="color:#38bdf8;">help</span> to inspect profile, courses, stack, and contact info.</p>
+                    </div>
+                </div>
+                <div class="terminal-input-line">
+                    <span>$</span>
+                    <input type="text" id="terminalInput" placeholder="Type a command and press Enter..." autocomplete="off">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="spotlight-card">
+            <h2><i class="fa-solid fa-envelope"></i> <span data-i18n="contactTitle">تواصل معي</span></h2>
+            <div class="contact-grid">
+                <a href="mailto:mohamedsob7iomer@gmail.com" onclick="copyToClipboard('mohamedsob7iomer@gmail.com')" class="contact-card-link">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>mohamedsob7iomer@gmail.com</p>
+                    </div>
+                </a>
+                <a href="https://github.com/MOHAMEDSOB7I" target="_blank" rel="noopener" class="contact-card-link">
+                    <i class="fa-brands fa-github"></i>
+                    <div>
+                        <h4>GitHub</h4>
+                        <p>github.com/MOHAMEDSOB7I</p>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/mohamed-sobhi-94548b314?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="contact-card-link">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <div>
+                        <h4>LinkedIn</h4>
+                        <p>Mohamed Sobhi</p>
+                    </div>
+                </a>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="senderName" placeholder="الاسم الكامل / Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="senderEmail" placeholder="البريد الإلكتروني / Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="senderMessage" placeholder="تفاصيل المشروع، التدريب، أو الاستشارة..." required></textarea>
+                </div>
+                <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="sendBtn">إرسال الرسالة</span></button>
+            </form>
+        </section>
+
+        <footer>
+            <p data-i18n="footerText">© 2026 محمد صبحي (Mohamed Sobhi). جميع الحقوق محفوظة.</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal" aria-label="Close Modal">&times;</button>
+            <h3 id="modalTitle"></h3>
+            <div class="case-block">
+                <strong id="lblChallenge">التحدي (Challenge)</strong>
+                <p id="modalChallenge"></p>
+            </div>
+            <div class="case-block">
+                <strong id="lblArch">المعمارية والحل (Architecture)</strong>
+                <p id="modalArch"></p>
+            </div>
+            <div class="case-block">
+                <strong id="lblImpact">الأثر والنتائج (Impact)</strong>
+                <p id="modalImpact"></p>
+            </div>
+            <div class="bento-tags" id="modalTech"></div>
+            <div class="modal-btns">
+                <a id="modalRepoBtn" href="https://github.com/MOHAMEDSOB7I" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="#contact" class="btn" id="modalContactBtn"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="inquireBtn">استفسر عن هذا النظام</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg"></span></div>
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <script>
+        // Scroll progress & Scroll Spy
+        const scrollProgress = document.getElementById('scrollProgress');
+        const backToTop = document.getElementById('backToTop');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksAll = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = `${docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0}%`;
+            backToTop.classList.toggle('active', window.scrollY > 350);
+
+            let currentId = '';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 160) currentId = sec.id;
+            });
+            navLinksAll.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
+        });
+
+        // Spotlight hover
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        navLinksAll.forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+            showToast(`Copied: ${text}`);
+        }
+
+        function prefillCourse(trackName) {
+            const msgBox = document.getElementById('senderMessage');
+            const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+            msgBox.value = lang === 'ar'
+                ? `مرحباً محمد، أود الاستفسار عن المسار التدريبي: ${trackName}`
+                : `Hi Mohamed, I would like to inquire about the training track: ${trackName}`;
+            setTimeout(() => msgBox.focus(), 300);
+        }
+
+        // Architecture Interactive Nodes
+        let activeLayer = 'client';
+        const archData = {
+            ar: {
+                client: { title: 'طبقة الواجهة التفاعلية (React Client)', desc: 'بناء واجهات مستخدم سريعة الاستجابة وتفاعلية مع إدارة حالة منظمة وتحقق فوري من المدخلات.' },
+                api: { title: 'بوابة الخدمات والمنطق البرمجي (FastAPI)', desc: 'تصميم RESTful APIs غير متزامنة عالية السرعة مع Pydantic للتحقق الصارم من البيانات وتوثيق OpenAPI التلقائي.' },
+                db: { title: 'طبقة البيانات العلائقية (PostgreSQL)', desc: 'هندسة الجداول والعلاقات والفهارس (Indexes) لضمان سلامة المعاملات (ACID) وسرعة الاستعلامات التحليلية.' },
+                erp: { title: 'تكامل الأعمال والتقارير (Odoo ERP & BI)', desc: 'ربط العمليات التشغيلية والمالية والمخزنية وتحويل البيانات إلى مؤشرات أداء (KPIs) تدعم اتخاذ القرار.' }
+            },
+            en: {
+                client: { title: 'Interactive Client Layer (React)', desc: 'Responsive web interfaces with clean state management, instant input validation, and full RTL/LTR support.' },
+                api: { title: 'API & Business Logic Layer (FastAPI)', desc: 'Asynchronous RESTful services with strict Pydantic schema validation, role-based access control, and OpenAPI docs.' },
+                db: { title: 'Relational Data Layer (PostgreSQL)', desc: 'Normalized schemas, indexing strategies, and ACID-compliant transactions for reliable high-volume workloads.' },
+                erp: { title: 'ERP & Analytics Layer (Odoo ERP & BI)', desc: 'Aligning sales, inventory, and accounting workflows with actionable KPIs and business intelligence.' }
+            }
+        };
+
+        function renderArchPanel() {
+            const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+            const item = archData[lang][activeLayer];
+            document.getElementById('archPanelTitle').textContent = item.title;
+            document.getElementById('archPanelDesc').textContent = item.desc;
+        }
+
+        document.querySelectorAll('.arch-node').forEach(node => {
+            node.addEventListener('click', () => {
+                document.querySelectorAll('.arch-node').forEach(n => n.classList.remove('active'));
+                node.classList.add('active');
+                activeLayer = node.dataset.layer;
+                renderArchPanel();
+            });
+        });
+
+        // Bilingual Projects
+        const projectsData = [
+            {
+                tech: ['FastAPI', 'React', 'PostgreSQL', 'SDLC'],
+                repo: 'https://github.com/MOHAMEDSOB7I',
+                ar: {
+                    title: 'منصة مؤسسية متكاملة (مشروع التخرج)',
+                    short: 'قيادة هندسة منصة ويب متكاملة تعتمد على واجهات برمجية سريعة وقواعد بيانات علائقية منظمة.',
+                    challenge: 'توحيد إدارة المهام والبيانات والصلاحيات لفرق العمل في منصة واحدة دون تعقيد أو بطء.',
+                    arch: 'واجهات RESTful بـ FastAPI، واجهة تفاعلية بـ React، وقاعدة بيانات PostgreSQL مفهرسة وفق دورة SDLC.',
+                    impact: 'تنظيم سير عمل الفريق بالكامل وتسريع استرجاع البيانات وتحسين وضوح التقارير الإدارية.'
+                },
+                en: {
+                    title: 'Enterprise Full-Stack Platform (Graduation Lead)',
+                    short: 'Led architecture and delivery of a full-stack enterprise web platform powered by FastAPI, React, and PostgreSQL.',
+                    challenge: 'Unifying team workflows, role permissions, and operational reporting into a single responsive system.',
+                    arch: 'Async FastAPI backend, modular React frontend, and indexed PostgreSQL schema built under structured SDLC.',
+                    impact: 'Streamlined team delivery cycles and accelerated operational data retrieval and reporting.'
+                }
+            },
+            {
+                tech: ['Python', 'FastAPI', 'Pydantic', 'PostgreSQL'],
+                repo: 'https://github.com/MOHAMEDSOB7I',
+                ar: {
+                    title: 'خدمات API عالية الأداء',
+                    short: 'بناء طبقات Backend قابلة للتوسع مع تحقق صارم من البيانات وإدارة منظمة للأخطاء.',
+                    challenge: 'ضمان التحقق الصارم من المدخلات وتقليل زمن الاستجابة للعمليات المتزامنة.',
+                    arch: 'نقاط نهاية غير متزامنة (Async) بـ FastAPI وPydantic مع تحسين استعلامات PostgreSQL.',
+                    impact: 'رفع موثوقية التكامل بين الواجهات والبيانات وتسهيل توثيق وصيانة الخدمات.'
+                },
+                en: {
+                    title: 'High-Performance RESTful API Services',
+                    short: 'Scalable Python backend layers with strict schema validation and structured error handling.',
+                    challenge: 'Enforcing strict payload validation while maintaining low latency under concurrent requests.',
+                    arch: 'Async FastAPI endpoints, Pydantic v2 models, and query-tuned PostgreSQL persistence.',
+                    impact: 'Improved frontend-backend integration reliability and automated API documentation.'
+                }
+            },
+            {
+                tech: ['Odoo ERP', 'Business Analysis', 'Process Mapping'],
+                repo: 'https://github.com/MOHAMEDSOB7I',
+                ar: {
+                    title: 'تكوين وتحليل أنظمة Odoo ERP',
+                    short: 'ربط العمليات التشغيلية بتكوينات ERP دقيقة وتحسين تدفق البيانات المؤسسية.',
+                    challenge: 'مواءمة العمليات التشغيلية والمالية والمخزنية مع متطلبات العمل الفعلية.',
+                    arch: 'تحليل مسارات العمليات وتهيئة وحدات Odoo ERP وتحديد قواعد الصلاحيات والتقارير.',
+                    impact: 'تقليل التكرار اليدوي ورفع دقة متابعة المخزون والمبيعات على مستوى المؤسسة.'
+                },
+                en: {
+                    title: 'Odoo ERP Configuration & Process Analysis',
+                    short: 'Aligning operational workflows with tailored Odoo ERP modules and clean data flows.',
+                    challenge: 'Bridging gaps between sales, inventory, and accounting operations in growing teams.',
+                    arch: 'End-to-end BPMN process mapping, Odoo module configuration, and role-based reporting.',
+                    impact: 'Reduced manual data entry duplication and improved inventory/sales visibility.'
+                }
+            },
+            {
+                tech: ['E-Commerce Research', 'Data Modeling', 'KPIs'],
+                repo: 'https://github.com/MOHAMEDSOB7I',
+                ar: {
+                    title: 'تحليلات التجارة الإلكترونية والتسوق الرقمي',
+                    short: 'إعداد بحث وتوصيات هندسية وتجارية لرفع كفاءة منصات البيع الرقمي وتجربة المستخدم.',
+                    challenge: 'فهم محركات التحويل وسلوك المتسوق الرقمي لتصميم بنية تجارية أكثر فاعلية.',
+                    arch: 'نموذج بيانات تحليلي يربط مسار الطلب وسلوك المستخدم بمؤشرات الأداء الرئيسية (KPIs).',
+                    impact: 'تقديم توصيات عملية لتحسين تجربة الشراء وتكامل الأنظمة التجارية الرقمية.'
+                },
+                en: {
+                    title: 'E-Commerce & Digital Shopping Analytics',
+                    short: 'Strategic research and architectural recommendations to optimize digital commerce conversion.',
+                    challenge: 'Identifying conversion drivers and digital consumer behavior patterns.',
+                    arch: 'Analytical data model linking order funnels and user journeys to actionable KPIs.',
+                    impact: 'Delivered actionable recommendations for digital checkout UX and system integration.'
+                }
+            }
+        ];
+
+        const i18n = {
+            ar: {
+                langBtn: 'EN', logoName: 'محمد صبحي',
+                navAbout: 'عني', navArch: 'المعمارية', navLead: 'القيادة والتدريب', navCourses: 'الكورسات',
+                navSkills: 'المهارات', navProjects: 'المشاريع', navPlayground: 'المختبر',
+                navTerminal: 'المحطة', navContact: 'تواصل',
+                availability: 'متاح للفرص والمشاريع والتدريب',
+                heroGreeting: 'مرحباً، أنا <span>محمد صبحي</span>',
+                heroSubtitle: 'Senior Full-Stack Python Developer, Business Analyst & Instructor',
+                heroDesc: 'مطور برمجيات ومدرب تقني بخبرة متقدمة في تصميم وتطوير الأنظمة الخلفية (Backend) وهندسة الويب، مع تخصص دقيق في تحليل الأعمال، قيادة الفرق التقنية، وتأهيل المطورين نحو تسليم حلول مؤسسية متكاملة.',
+                btnProjects: 'استعرض مشاريعي', btnCourses: 'المسارات التدريبية', btnContact: 'تواصل معي', btnPrint: 'حفظ كـ CV (PDF)',
+                stat1: 'مشاريع برمجية مؤسسية', stat2: 'هندسة Backend وتدريب تقني', stat3: 'التزام وجودة هندسية',
+                aboutTitle: 'نبذة عني',
+                aboutText: 'أمتلك خلفية هندسية وتحليلية وتعليمية تجمع بين تطوير الأنظمة المعقدة باستخدام Python وFastAPI وReact وPostgreSQL، وتطبيق أفضل ممارسات إدارة دورة حياة البرمجيات (SDLC)، وتدريب وتوجيه المطورين. أعمل كقائد فريق (Team Lead) لمشروع تخرج مؤسسي وكـ Instructor، وأسعى دائماً لبناء أنظمة برمجية قابلة للتوسع وعالية الأداء.',
+                archTitle: 'معمارية الأنظمة التي أبنيها (Interactive Architecture)', archHint: 'اضغط على أي طبقة لاستعراض دورها الهندسي:',
+                leadTitle: 'القيادة التقنية والتدريب (Team Lead & Instructor)',
+                l0Title: 'التدريب التقني (Instructor)', l0Desc: 'تقديم شروحات عملية ومبسطة في Python وFastAPI وتطوير الويب ومساعدة المتدربين على بناء مشاريع حقيقية.',
+                l1Title: 'إدارة وتنسيق المهام', l1Desc: 'توزيع المهام البرمجية على أعضاء الفريق وتوجيه دورة حياة تطوير البرمجيات (SDLC) لضمان التسليم بأعلى معايير الجودة.',
+                l2Title: 'تحليل الأعمال والأنظمة', l2Desc: 'تحويل متطلبات المستخدم والمؤسسة إلى مواصفات برمجية وهندسة بيانات دقيقة تقلل الهدر وترفع كفاءة الأداء.',
+                exp0Role: 'مدرب برمجة وتقنية (Instructor)', exp0Title: 'تدريب وتوجيه المطورين في Python & Full-Stack',
+                exp0Desc: 'شرح وتطبيق المفاهيم البرمجية وبناء الأنظمة الحديثة، ومتابعة المشاريع العملية للمتدربين والطلاب.',
+                exp1Role: 'قائد فريق تطوير (Team Lead)', exp1Title: 'قيادة هندسة وتطوير منصة ويب متكاملة',
+                exp1Desc: 'إدارة الفريق التقني وتوزيع المهام، وتطبيق معمارية برمجية حديثة باستخدام FastAPI وReact وPostgreSQL.',
+                res1Meta: 'بحث أكاديمي (أكتوبر 2026)', res1Title: 'أبحاث التجارة الإلكترونية والتسوق الرقمي',
+                res1Desc: 'دراسة متعمقة وتحليل استراتيجي لأسواق التجارة الإلكترونية الرقمية، سلوك المستهلك، وتكامل الأنظمة التجارية.',
+                exp2Role: 'نظم معلومات الأعمال (BIS)', exp2Title: 'تخصص تحليل الأعمال وتكامل الأنظمة',
+                exp2Desc: 'تحليل العمليات المؤسسية، هندسة البيانات، وتكوين أنظمة تخطيط موارد المؤسسات (Odoo ERP).',
+                coursesTitle: 'المسارات والمناهج التدريبية (Instructor Tracks)',
+                c1Level: 'مسار أساسي ومتوسط', c1Title: 'برمجة Python وهيكلة البيانات', c1Desc: 'بناء أساس برمجي قوي من الصفر وحتى البرمجة كائنية التوجه (OOP) وحل المشكلات.',
+                c1T1: 'أساسيات Python و Clean Code', c1T2: 'البرمجة كائنية التوجه (OOP)', c1T3: 'تطبيقات عملية ومشاريع مصغرة',
+                c2Level: 'مسار احترافي (Backend)', c2Title: 'بناء APIs بـ FastAPI و PostgreSQL', c2Desc: 'تطوير خدمات خلفية سريعة وآمنة جاهزة للإنتاج مع قواعد بيانات علائقية.',
+                c2T1: 'RESTful APIs & Pydantic Validation', c2T2: 'تصميم قواعد بيانات PostgreSQL', c2T3: 'المصادقة (JWT) وتوثيق OpenAPI',
+                c3Level: 'مسار متكامل (Full-Stack)', c3Title: 'تطوير Full-Stack وربط React', c3Desc: 'ربط الواجهات التفاعلية بالأنظمة الخلفية وإدارة دورة حياة المشروع (SDLC).',
+                c3T1: 'مكونات React وإدارة الحالة', c3T2: 'تكامل الواجهة مع FastAPI', c3T3: 'Git & GitHub للعمل الجماعي',
+                c4Level: 'مسار تحليل وأنظمة', c4Title: 'تحليل النظم و Odoo ERP', c4Desc: 'فهم العمليات المؤسسية وتحليل المتطلبات وتكوين أنظمة ERP عملياً.',
+                c4T1: 'تحليل المتطلبات و SDLC', c4T2: 'تهيئة وحدات Odoo ERP', c4T3: 'الإشراف على مشاريع التخرج',
+                cReq: 'طلب تدريب أو استفسار',
+                skillsTitle: 'المهارات التقنية والتعليمية',
+                projectsTitle: 'المشاريع ودراسات الحالة', filterAll: 'الكل', viewCase: 'عرض دراسة الحالة',
+                playgroundTitle: 'مختبر الأكواد ومحاكاة API (Live Sandbox)',
+                terminalTitle: 'المحطة التفاعلية (Interactive CLI)',
+                contactTitle: 'تواصل معي', sendBtn: 'إرسال الرسالة', inquireBtn: 'استفسر عن هذا النظام',
+                footerText: '© 2026 محمد صبحي (Mohamed Sobhi). جميع الحقوق محفوظة.'
+            },
+            en: {
+                langBtn: 'AR', logoName: 'Mohamed Sobhi',
+                navAbout: 'About', navArch: 'Architecture', navLead: 'Leadership & Teaching', navCourses: 'Courses',
+                navSkills: 'Skills', navProjects: 'Projects', navPlayground: 'Sandbox',
+                navTerminal: 'Terminal', navContact: 'Contact',
+                availability: 'Open for Opportunities, Projects & Training',
+                heroGreeting: "Hi, I'm <span>Mohamed Sobhi</span>",
+                heroSubtitle: 'Senior Full-Stack Python Developer, Business Analyst & Instructor',
+                heroDesc: 'Software engineer and technical instructor experienced in backend architecture, web systems, business analysis, team leadership, and mentoring developers to build production-grade enterprise solutions.',
+                btnProjects: 'Explore Projects', btnCourses: 'Training Tracks', btnContact: 'Contact Me', btnPrint: 'Save CV (PDF)',
+                stat1: 'Enterprise Projects', stat2: 'Backend & Technical Instruction', stat3: 'Engineering Quality',
+                aboutTitle: 'About Me',
+                aboutText: 'Combining hands-on engineering, analytical rigor, and teaching experience across Python, FastAPI, React, PostgreSQL, and structured SDLC. Serving as a Team Lead on an enterprise graduation project and as an Instructor mentoring developers.',
+                archTitle: 'Interactive System Architecture', archHint: 'Click any layer to inspect its architectural role:',
+                leadTitle: 'Leadership & Technical Instruction (Team Lead & Instructor)',
+                l0Title: 'Technical Instructor', l0Desc: 'Delivering clear, hands-on explanations of Python, FastAPI, and web development while guiding learners through practical projects.',
+                l1Title: 'Task & SDLC Coordination', l1Desc: 'Distributing engineering tasks, guiding SDLC milestones, and reviewing deliverables for dependable team execution.',
+                l2Title: 'Business & Systems Analysis', l2Desc: 'Translating organizational goals into clear technical specifications and high-efficiency data models.',
+                exp0Role: 'Technical Instructor', exp0Title: 'Mentoring Developers in Python & Full-Stack',
+                exp0Desc: 'Teaching core programming concepts and modern web architecture while mentoring students on practical builds.',
+                exp1Role: 'Team Lead', exp1Title: 'Leading Enterprise Full-Stack Web Platform',
+                exp1Desc: 'Managing technical execution and implementing FastAPI, React, and PostgreSQL architecture.',
+                res1Meta: 'Academic Research (October 2026)', res1Title: 'E-Commerce & Digital Shopping Research',
+                res1Desc: 'Strategic analysis of digital commerce markets, consumer behavior, and intelligent commerce integration.',
+                exp2Role: 'Business Information Systems (BIS)', exp2Title: 'Business Analysis & Systems Integration',
+                exp2Desc: 'Enterprise process analysis, data modeling, and Odoo ERP module configuration.',
+                coursesTitle: 'Instructor Curricula & Training Tracks',
+                c1Level: 'Foundation & Intermediate', c1Title: 'Python Programming & Data Structures', c1Desc: 'Building strong programming fundamentals from scratch through OOP and problem solving.',
+                c1T1: 'Python Core & Clean Code', c1T2: 'Object-Oriented Programming (OOP)', c1T3: 'Hands-on Practical Mini Projects',
+                c2Level: 'Professional Backend Track', c2Title: 'Building APIs with FastAPI & PostgreSQL', c2Desc: 'Developing fast, production-ready backend services backed by relational databases.',
+                c2T1: 'RESTful APIs & Pydantic Validation', c2T2: 'PostgreSQL Schema & Query Design', c2T3: 'JWT Auth & OpenAPI Documentation',
+                c3Level: 'Full-Stack Track', c3Title: 'Full-Stack Integration with React', c3Desc: 'Connecting interactive frontends to backend APIs under structured SDLC.',
+                c3T1: 'React Components & State Management', c3T2: 'Frontend-Backend Integration', c3T3: 'Git & GitHub Team Workflows',
+                c4Level: 'Systems & ERP Track', c4Title: 'Systems Analysis & Odoo ERP', c4Desc: 'Mapping business processes, writing specs, and configuring Odoo ERP modules.',
+                c4T1: 'Requirements Analysis & SDLC', c4T2: 'Odoo ERP Module Configuration', c4T3: 'Graduation Project Mentorship',
+                cReq: 'Request Training / Inquire',
+                skillsTitle: 'Technical & Instructional Skills',
+                projectsTitle: 'Projects & Case Studies', filterAll: 'All', viewCase: 'View Case Study',
+                playgroundTitle: 'Code Lab & Live API Sandbox',
+                terminalTitle: 'Interactive CLI',
+                contactTitle: 'Get in Touch', sendBtn: 'Send Message', inquireBtn: 'Inquire About This System',
+                footerText: '© 2026 Mohamed Sobhi. All rights reserved.'
+            }
+        };
+
+        function applyLanguage(lang) {
+            const html = document.documentElement;
+            html.setAttribute('data-lang', lang);
+            html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            localStorage.setItem('portfolio_lang', lang);
+
+            document.getElementById('langText').textContent = i18n[lang].langBtn;
+            document.getElementById('projectSearch').placeholder = lang === 'ar' ? 'ابحث عن مشروع أو تقنية...' : 'Search project or stack...';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (!i18n[lang][key]) return;
+                if (key === 'heroGreeting') el.innerHTML = i18n[lang][key];
+                else el.textContent = i18n[lang][key];
+            });
+
+            projectsData.forEach((proj, idx) => {
+                const tEl = document.querySelector(`[data-p="${idx}-title"]`);
+                const sEl = document.querySelector(`[data-p="${idx}-short"]`);
+                if (tEl) tEl.textContent = proj[lang].title;
+                if (sEl) sEl.textContent = proj[lang].short;
+            });
+
+            renderArchPanel();
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('portfolio_theme', theme);
+        }
+
+        applyLanguage(localStorage.getItem('portfolio_lang') || 'ar');
+        applyTheme(localStorage.getItem('portfolio_theme') || 'dark');
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            applyLanguage(document.documentElement.getAttribute('data-lang') === 'ar' ? 'en' : 'ar');
+        });
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            showToast(next === 'light' ? 'Light theme' : 'Dark theme');
+        });
+
+        document.addEventListener('keydown', e => {
+            if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+            if (e.key.toLowerCase() === 't') document.getElementById('themeToggle').click();
+            if (e.key.toLowerCase() === 'l') document.getElementById('langToggle').click();
+        });
+
+        // Counters
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.dataset.target;
+                    let current = 0;
+                    const step = Math.max(1, Math.ceil(target / 25));
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) { el.textContent = target; clearInterval(timer); }
+                        else el.textContent = current;
+                    }, 30);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.4 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // Project filtering & search
+        let activeFilter = 'all';
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('projectSearch');
+        const bentoItems = document.querySelectorAll('.bento-item');
+
+        function applyProjectFilters() {
+            const q = searchInput.value.trim().toLowerCase();
+            bentoItems.forEach(item => {
+                const cats = item.dataset.category || '';
+                const text = item.innerText.toLowerCase();
+                const match = (activeFilter === 'all' || cats.includes(activeFilter)) && (!q || text.includes(q));
+                item.classList.toggle('hide', !match);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                applyProjectFilters();
+            });
+        });
+        searchInput.addEventListener('input', applyProjectFilters);
+
+        // Modal Case Study
+        const modal = document.getElementById('projectModal');
+        function openProjectModal(idx) {
+            const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+            const proj = projectsData[idx];
+            const content = proj[lang];
+
+            document.getElementById('lblChallenge').textContent = lang === 'ar' ? 'التحدي (Challenge)' : 'The Challenge';
+            document.getElementById('lblArch').textContent = lang === 'ar' ? 'المعمارية والحل (Architecture)' : 'Architecture & Solution';
+            document.getElementById('lblImpact').textContent = lang === 'ar' ? 'الأثر والنتائج (Impact)' : 'Business & Technical Impact';
+
+            document.getElementById('modalTitle').textContent = content.title;
+            document.getElementById('modalChallenge').textContent = content.challenge;
+            document.getElementById('modalArch').textContent = content.arch;
+            document.getElementById('modalImpact').textContent = content.impact;
+            document.getElementById('modalRepoBtn').href = proj.repo;
+
+            const techBox = document.getElementById('modalTech');
+            techBox.innerHTML = '';
+            proj.tech.forEach(t => {
+                const s = document.createElement('span');
+                s.textContent = t;
+                techBox.appendChild(s);
+            });
+            modal.classList.add('active');
+        }
+        document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('active'));
+        document.getElementById('modalContactBtn').addEventListener('click', () => modal.classList.remove('active'));
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); });
+
+        // Code Playground & Sandbox
+        let activeCodeTab = 'fastapi';
+        document.querySelectorAll('.code-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.code-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                activeCodeTab = tab.dataset.tab;
+                document.getElementById(`tab-${activeCodeTab}`).classList.add('active');
+                document.getElementById('sandboxOutput').classList.remove('visible');
+            });
+        });
+
+        document.getElementById('copyCodeBtn').addEventListener('click', () => {
+            const activeCode = document.querySelector('.code-content.active pre');
+            if (activeCode) copyToClipboard(activeCode.innerText.trim());
+        });
+
+        document.getElementById('runApiBtn').addEventListener('click', () => {
+            const box = document.getElementById('sandboxOutput');
+            const latency = Math.floor(Math.random() * 14) + 16;
+            document.getElementById('sandboxLatency').textContent = `${latency}ms`;
+
+            if (activeCodeTab === 'fastapi') {
+                document.getElementById('sandboxStatus').textContent = '201 Created';
+                document.getElementById('sandboxEndpoint').textContent = 'POST /api/v1/orders';
+                document.getElementById('sandboxJson').textContent = JSON.stringify({
+                    status: 'accepted',
+                    order_id: 'ORD-2026-8841',
+                    customer_id: 1042,
+                    persisted_to: 'postgresql://core_db',
+                    timestamp: new Date().toISOString()
+                }, null, 2);
+            } else {
+                document.getElementById('sandboxStatus').textContent = '200 OK (2 rows)';
+                document.getElementById('sandboxEndpoint').textContent = 'PostgreSQL Query Execution';
+                document.getElementById('sandboxJson').textContent = JSON.stringify([
+                    { month_bucket: '2026-11-01', total_orders: 418, gross_revenue: 129450.00 },
+                    { month_bucket: '2026-10-01', total_orders: 392, gross_revenue: 118200.50 }
+                ], null, 2);
+            }
+            box.classList.add('visible');
+        });
+
+        // Terminal CLI
+        const termInput = document.getElementById('terminalInput');
+        const termOutput = document.getElementById('terminalOutput');
+        const termBody = document.getElementById('terminalBody');
+        const commands = {
+            help: 'Commands: help, about, instructor, courses, stack, projects, contact, clear',
+            about: 'Mohamed Sobhi — Senior Full-Stack Python Developer, Business Analyst & Instructor.',
+            instructor: 'Instructor: Teaching Python, FastAPI, React, and practical full-stack engineering.',
+            courses: 'Tracks: 1) Python & OOP  2) FastAPI & PostgreSQL  3) Full-Stack React  4) System Analysis & Odoo ERP',
+            stack: 'Python, FastAPI, React, JavaScript, PostgreSQL, Odoo ERP, Git.',
+            projects: '1) Enterprise Platform (FastAPI/React/PG)  2) High-Perf APIs  3) Odoo ERP  4) E-Commerce Analytics',
+            contact: 'Email: mohamedsob7iomer@gmail.com | GitHub: github.com/MOHAMEDSOB7I'
+        };
+
+        termInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                const raw = termInput.value.trim();
+                if (!raw) return;
+                const cmd = raw.toLowerCase();
+                if (cmd === 'clear') {
+                    termOutput.innerHTML = '';
+                } else {
+                    const reply = commands[cmd] || `Command not found: ${raw}. Type 'help'.`;
+                    termOutput.insertAdjacentHTML('beforeend', `<p class="cmd-echo">$ ${raw}</p><p class="cmd-resp">${reply}</p>`);
+                }
+                termInput.value = '';
+                termBody.scrollTop = termBody.scrollHeight;
+            }
+        });
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const msg = document.getElementById('senderMessage').value.trim();
+            window.location.href = `mailto:mohamedsob7iomer@gmail.com?subject=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent(msg + '\n\nFrom: ' + email)}`;
+            showToast('Ready in your email client');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
