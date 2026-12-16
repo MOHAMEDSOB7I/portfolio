@@ -7,7 +7,21 @@
     <meta property="og:title" content="محمد صبحي | Senior Full-Stack Python Developer, Business Analyst &amp; Instructor">
     <meta property="og:description" content="بناء أنظمة مؤسسية قابلة للتوسع، هندسة واجهات برمجية، تحليل الأعمال وتكوين أنظمة Odoo ERP، وتدريب المطورين.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://mohamedsob7i.github.io/portfolio/assets/img/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="محمد صبحي — مطوّر Full-Stack Python، محلّل أعمال، ومدرّب تقني">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohamedsob7i.github.io/portfolio/assets/img/og-preview.jpg">
     <title id="pageTitle">محمد صبحي | Senior Full-Stack Python Developer, Business Analyst &amp; Instructor</title>
+
+    <!-- Favicon & app icons -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#05070b">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,6 +109,7 @@
         .social-chip i { color: var(--accent); }
 
         .hero-btns { display: flex; gap: 11px; flex-wrap: wrap; }
+        .cv-btns { display: inline-flex; gap: 11px; flex-wrap: wrap; }
         .btn { background-color: var(--accent); color: #fff; padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; box-shadow: 0 4px 15px var(--glow-color); transition: var(--transition); }
         .btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
         .btn-outline { background-color: transparent; color: var(--text-primary); border: 1px solid var(--border-color); box-shadow: none; }
@@ -335,7 +350,10 @@
                     <a href="#projects" class="btn"><i class="fa-solid fa-eye"></i> <span data-i18n="btnProjects">استعرض مشاريعي</span></a>
                     <a href="#courses" class="btn btn-outline"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="btnCourses">المسارات التدريبية</span></a>
                     <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnContact">تواصل معي</span></a>
-                    <button type="button" onclick="window.print()" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="btnPrint">حفظ كـ CV (PDF)</span></button>
+                    <span class="cv-btns">
+                        <a href="assets/mohamed-sobhi-cv.pdf" download="Mohamed-Sobhi-CV-AR.pdf" type="application/pdf" class="btn btn-outline" aria-label="تحميل السيرة الذاتية بالعربية بصيغة PDF"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="btnCvAr">السيرة الذاتية (عربي)</span></a>
+                        <a href="assets/mohamed-sobhi-cv-en.pdf" download="Mohamed-Sobhi-CV-EN.pdf" type="application/pdf" class="btn btn-outline" aria-label="Download the English CV as PDF"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="btnCvEn">CV (English)</span></a>
+                    </span>
                 </div>
             </div>
         </div>
@@ -933,7 +951,7 @@ app = FastAPI(title=<span class="code-str">"Enterprise Core API"</span>)
                 heroGreeting: 'مرحباً، أنا <span>محمد صبحي</span>',
                 heroSubtitle: 'Senior Full-Stack Python Developer, Business Analyst & Instructor',
                 heroDesc: 'مطور برمجيات ومدرب تقني بخبرة متقدمة في تصميم وتطوير الأنظمة الخلفية (Backend) وهندسة الويب، مع تخصص دقيق في تحليل الأعمال، قيادة الفرق التقنية، وتأهيل المطورين نحو تسليم حلول مؤسسية متكاملة.',
-                btnProjects: 'استعرض مشاريعي', btnCourses: 'المسارات التدريبية', btnContact: 'تواصل معي', btnPrint: 'حفظ كـ CV (PDF)',
+                btnProjects: 'استعرض مشاريعي', btnCourses: 'المسارات التدريبية', btnContact: 'تواصل معي', btnCvAr: 'السيرة الذاتية (عربي)', btnCvEn: 'CV (English)',
                 stat1: 'مشاريع برمجية مؤسسية', stat2: 'هندسة Backend وتدريب تقني', stat3: 'التزام وجودة هندسية',
                 aboutTitle: 'نبذة عني',
                 aboutText: 'أمتلك خلفية هندسية وتحليلية وتعليمية تجمع بين تطوير الأنظمة المعقدة باستخدام Python وFastAPI وReact وPostgreSQL، وتطبيق أفضل ممارسات إدارة دورة حياة البرمجيات (SDLC)، وتدريب وتوجيه المطورين. أعمل كقائد فريق (Team Lead) لمشروع تخرج مؤسسي وكـ Instructor، وأسعى دائماً لبناء أنظمة برمجية قابلة للتوسع وعالية الأداء.',
@@ -976,7 +994,7 @@ app = FastAPI(title=<span class="code-str">"Enterprise Core API"</span>)
                 heroGreeting: "Hi, I'm <span>Mohamed Sobhi</span>",
                 heroSubtitle: 'Senior Full-Stack Python Developer, Business Analyst & Instructor',
                 heroDesc: 'Software engineer and technical instructor experienced in backend architecture, web systems, business analysis, team leadership, and mentoring developers to build production-grade enterprise solutions.',
-                btnProjects: 'Explore Projects', btnCourses: 'Training Tracks', btnContact: 'Contact Me', btnPrint: 'Save CV (PDF)',
+                btnProjects: 'Explore Projects', btnCourses: 'Training Tracks', btnContact: 'Contact Me', btnCvAr: 'CV (Arabic)', btnCvEn: 'CV (English)',
                 stat1: 'Enterprise Projects', stat2: 'Backend & Technical Instruction', stat3: 'Engineering Quality',
                 aboutTitle: 'About Me',
                 aboutText: 'Combining hands-on engineering, analytical rigor, and teaching experience across Python, FastAPI, React, PostgreSQL, and structured SDLC. Serving as a Team Lead on an enterprise graduation project and as an Instructor mentoring developers.',
